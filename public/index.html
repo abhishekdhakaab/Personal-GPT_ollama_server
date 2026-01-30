@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ollama Chat</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+
+  <body>
+    <div class="appShell">
+
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brandMark">◎</div>
+          <div class="brandText">
+            <div class="brandName">Ollama Chat</div>
+            <div class="brandTag">Local • Private • Multimodal</div>
+          </div>
+
+          <button class="iconBtn mobileOnly" id="closeSidebarBtn" title="Close sidebar" aria-label="Close sidebar">
+            ✕
+          </button>
+        </div>
+
+        <div class="sidebarActions">
+          <button class="primaryBtn" id="newChatBtn">
+            <span class="btnIcon">＋</span>
+            <span>New chat</span>
+          </button>
+        </div>
+
+        <div class="sidebarSection">
+          <div class="sectionTitle">Chats</div>
+          <div class="chatList" id="chatList"></div>
+        </div>
+
+        <div class="sidebarFooter">
+          <div class="pill">
+            <span class="dot"></span>
+            <span>Ollama running locally</span>
+          </div>
+          <div class="tiny">Tip: drag images into the composer.</div>
+        </div>
+      </aside>
+
+
+      <main class="main">
+        <header class="topbar">
+          <button class="iconBtn mobileOnly" id="openSidebarBtn" title="Open sidebar" aria-label="Open sidebar">
+            ☰
+          </button>
+
+          <div class="chatHeader">
+            <div class="chatTitle" id="chatTitle">Select a chat</div>
+            <div class="chatMeta">
+              <span class="badge">Multimodal</span>
+              <span class="badge ghost" id="statusBadge">Ready</span>
+            </div>
+          </div>
+
+          <div class="topbarRight">
+            <button class="iconBtn" id="renameBtn" title="Rename chat" aria-label="Rename chat">✎</button>
+          </div>
+        </header>
+
+        <section class="content">
+          <div class="messages" id="messages">
+            <div class="emptyState" id="emptyState">
+              <div class="emptyCard">
+                <div class="spark">✦</div>
+                <h2>Start a conversation</h2>
+                <p>
+                  Create a new chat, then send a message (and optionally an image).
+                  Your history is saved forever in SQLite.
+                </p>
+                <div class="emptyActions">
+                  <button class="primaryBtn" id="emptyNewChatBtn">
+                    <span class="btnIcon">＋</span>
+                    <span>New chat</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="composerShell">
+          <form class="composer" id="composer">
+            <div class="composerLeft">
+              <label class="fileChip" for="images" title="Attach images">
+                <span class="chipIcon">🖼</span>
+                <span class="chipText" id="fileChipText">Add images</span>
+              </label>
+              <input id="images" type="file" accept="image/*" multiple />
+            </div>
+
+            <div class="composerCenter">
+              <textarea
+                id="text"
+                placeholder="Message Ollama… (Shift+Enter for newline)"
+                rows="1"
+              ></textarea>
+              <div class="hintRow">
+                <span class="hint">Enter to send • Shift+Enter for newline</span>
+                <span class="hint" id="charCount"></span>
+              </div>
+            </div>
+
+            <div class="composerRight">
+              <button class="sendBtn" id="sendBtn" type="submit">
+                <span class="sendIcon">➤</span>
+                <span class="sendText">Send</span>
+              </button>
+            </div>
+          </form>
+        </footer>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
